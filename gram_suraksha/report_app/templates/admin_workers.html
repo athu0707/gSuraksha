@@ -1,0 +1,24 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Workers List</h2>
+
+<a href="{% url 'add_worker' %}" class="btn btn-success">Add Worker</a><br><br>
+
+<table class="table table-bordered">
+    <tr>
+        <th>Username</th>
+        <th>Phone</th>
+        <th>Area</th>
+    </tr>
+
+    {% for worker in workers %}
+    <tr>
+        <td>{{ worker.user.username }}</td>
+        <td>{{ worker.phone }}</td>
+        <td>{{ worker.area }}</td>
+    </tr>
+    {% endfor %}
+</table>
+
+{% endblock %}

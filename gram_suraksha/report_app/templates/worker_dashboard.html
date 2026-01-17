@@ -1,0 +1,27 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Your Assigned Issues</h2>
+
+{% if issues %}
+<div class="list-group">
+    {% for issue in issues %}
+    <div class="list-group-item mb-2">
+        <div class="d-flex w-100 justify-content-between">
+            <h5 class="mb-1">{{ issue.category|title }} — {{ issue.location }}</h5>
+            <small>{{ issue.created_at|date:"M d, Y H:i" }}</small>
+        </div>
+        <p class="mb-1">{{ issue.description|truncatewords:25 }}</p>
+        <div>
+            <span class="badge bg-secondary">Status: {{ issue.status }}</span>
+            <a href="{% url 'issue_detail' issue.id %}" class="btn btn-sm btn-link">View</a>
+            <a href="{% url 'worker_update_issue' issue.id %}" class="btn btn-sm btn-primary">Update Status</a>
+        </div>
+    </div>
+    {% endfor %}
+</div>
+{% else %}
+    <div class="alert alert-info">You have no assigned issues.</div>
+{% endif %}
+
+{% endblock %}

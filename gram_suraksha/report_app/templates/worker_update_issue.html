@@ -1,0 +1,21 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<h2>Update Issue Status — #{{ issue.id }}</h2>
+
+<form method="POST">
+    {% csrf_token %}
+    <div class="mb-3">
+        {{ form.status.label_tag }}
+        {{ form.status }}
+    </div>
+    <div class="mb-3">
+        {{ form.note.label_tag }}
+        {{ form.note }}
+    </div>
+
+    <button type="submit" class="btn btn-success">Save</button>
+    <a href="{% url 'worker_dashboard' %}" class="btn btn-secondary">Cancel</a>
+</form>
+
+{% endblock %}
